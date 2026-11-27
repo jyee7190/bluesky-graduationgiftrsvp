@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A gift for you</title>
+  <meta name="description" content="A small graduation gift project for the friends who got me here.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="tag" id="tag">
+      <span class="tag-hole" aria-hidden="true"></span>
+
+      <!-- 1. WELCOME -->
+      <section class="view" id="view-welcome" aria-labelledby="h-welcome">
+        <p class="kicker">To my favourite people</p>
+        <h1 id="h-welcome">You made the list.</h1>
+        <p>Out of everyone I met on this journey, you're one of about thirty people I picked to receive a small graduation gift from me.</p>
+        <p>It takes two minutes to tell me where to find you. Then I'll take care of the rest.</p>
+        <button class="btn" data-go="choose">Open your gift</button>
+        <p class="fineprint">Not on my list? You can still look around, but the form is for the people I've messaged.</p>
+      </section>
+
+      <!-- 2. CHOOSE CATEGORY -->
+      <section class="view" id="view-choose" aria-labelledby="h-choose" hidden>
+        <h2 id="h-choose">Which one is you?</h2>
+        <p>Pick the option that matches how we'll meet.</p>
+        <div class="choices">
+          <button class="choice" data-go="day1">
+            <strong>I'm at convocation on <span data-fill="day1Date"></span></strong>
+            <span>Same day as me. I'll hand it to you there.</span>
+          </button>
+          <button class="choice" data-go="day2">
+            <strong>I'm at convocation on <span data-fill="day2Date"></span></strong>
+            <span>The day after mine. I'll come find you.</span>
+          </button>
+          <button class="choice" data-go="online">
+            <strong>I live far away</strong>
+            <span>I'll post it to you. I need your address.</span>
+          </button>
+        </div>
+        <button class="back" data-go="welcome">Back</button>
+      </section>
+
+      <!-- 3a. DAY 1 -->
+      <section class="view" id="view-day1" aria-labelledby="h-day1" hidden>
+        <h2 id="h-day1">See you on <span data-fill="day1Date"></span></h2>
+        <p>I'll give you your gift in person, <span data-fill="day1Window"></span>. I'll find you once I'm done with my family.</p>
+        <form class="form" data-category="Convocation Day 1" novalidate>
+          <label>Your name
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <fieldset>
+            <legend>Will you be there?</legend>
+            <label class="radio"><input type="radio" name="attending" value="Yes, I'll be there" checked> Yes, I'll be there</label>
+            <label class="radio"><input type="radio" name="attending" value="My plans changed" > My plans changed. I'll message you.</label>
+          </fieldset>
+          <label>Anything I should know? <span class="opt">(optional)</span>
+            <textarea name="note" rows="2" placeholder="Where you'll be standing, what you'll be wearing, anything"></textarea>
+          </label>
+          <div class="consent-box" data-consent></div>
+          <p class="error" role="alert" hidden></p>
+          <button class="btn" type="submit">Confirm</button>
+        </form>
+        <button class="back" data-go="choose">Back</button>
+      </section>
+
+      <!-- 3b. DAY 2 -->
+      <section class="view" id="view-day2" aria-labelledby="h-day2" hidden>
+        <h2 id="h-day2">See you on <span data-fill="day2Date"></span></h2>
+        <p>I'll bring your gift to you at your convocation, <span data-fill="day2Window"></span>.</p>
+        <form class="form" data-category="Convocation Day 2" novalidate>
+          <label>Your name
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <fieldset>
+            <legend>Will you be there?</legend>
+            <label class="radio"><input type="radio" name="attending" value="Yes, I'll be there" checked> Yes, I'll be there</label>
+            <label class="radio"><input type="radio" name="attending" value="My plans changed"> My plans changed. I'll message you.</label>
+          </fieldset>
+          <label>Anything I should know? <span class="opt">(optional)</span>
+            <textarea name="note" rows="2" placeholder="Where I can find you, what time your session is, anything"></textarea>
+          </label>
+          <div class="consent-box" data-consent></div>
+          <p class="error" role="alert" hidden></p>
+          <button class="btn" type="submit">Confirm</button>
+        </form>
+        <button class="back" data-go="choose">Back</button>
+      </section>
+
+      <!-- 3c. ONLINE / FAR AWAY -->
+      <section class="view" id="view-online" aria-labelledby="h-online" hidden>
+        <h2 id="h-online">Where should I send it?</h2>
+        <p>Please reply by <strong data-fill="deadline"></strong> so it can reach you in time.</p>
+        <p class="notice">Your address is used only to post your gift. It stays private, I won't share it, and I'll delete it once your parcel is sent. <a href="privacy.html" target="_blank" rel="noopener">Read the privacy page</a>.</p>
+        <form class="form" data-category="Online / far away" novalidate>
+          <label>Full name (as it should appear on the parcel)
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <label>Address line 1
+            <input name="address1" type="text" autocomplete="address-line1" required>
+          </label>
+          <label>Address line 2 <span class="opt">(optional)</span>
+            <input name="address2" type="text" autocomplete="address-line2">
+          </label>
+          <div class="row">
+            <label>City
+              <input name="city" type="text" autocomplete="address-level2" required>
+            </label>
+            <label>Postcode
+              <input name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" required>
+            </label>
+          </div>
+          <div class="row">
+            <label>State
+              <input name="state" type="text" autocomplete="address-level1" required>
+            </label>
+            <label>Country
+              <input name="country" type="text" autocomplete="country-name" value="Malaysia" required>
+            </label>
+          </div>
+          <div class="consent-box" data-consent></div>
+          <p class="error" role="alert" hidden></p>
+          <button class="btn" type="submit">Send my address</button>
+        </form>
+        <button class="back" data-go="choose">Back</button>
+      </section>
+
+      <!-- 4. THANK YOU -->
+      <section class="view" id="view-thanks" aria-labelledby="h-thanks" hidden>
+        <p class="kicker">All done</p>
+        <h2 id="h-thanks">Thank you, <span data-fill="guestName"></span>.</h2>
+        <p data-thanks-message></p>
+        <p>Thank you for the late nights, the group chats, the food runs, and for being part of the years I'm celebrating. This gift is small. What you gave me wasn't.</p>
+        <p class="signoff">With love,<br><span data-fill="ownerName"></span></p>
+        <p class="fineprint">Changed something by mistake? Message me and I'll fix it.</p>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <a href="privacy.html">Privacy and portfolio consent</a>
+    </footer>
+  </main>
+
+  <template id="consent-template">
+    <label class="check">
+      <input type="checkbox" name="consent" value="Yes">
+      <span>Optional: I'm okay with this project appearing in <span data-fill="ownerName"></span>'s portfolio, including my first name and my reaction. Leaving this unticked does not change your gift. <a href="privacy.html" target="_blank" rel="noopener">What this means</a></span>
+    </label>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

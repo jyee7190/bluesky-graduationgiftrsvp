@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and portfolio consent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>.tag { animation: none; } .tag::before, .tag-hole { display: none; } .tag { padding-top: 40px; }</style>
+</head>
+<body>
+  <main class="stage">
+    <article class="tag doc">
+      <h1>Privacy and portfolio consent</h1>
+      <p>This is a personal gift project, not a business. Here is exactly what happens with what you tell me, in plain words.</p>
+
+      <h2>What I collect</h2>
+      <ul>
+        <li><strong>Everyone:</strong> your name, which gift option you picked, any note you choose to write, and whether you ticked the portfolio box.</li>
+        <li><strong>Friends far away:</strong> also your postal address (address, city, postcode, state, country).</li>
+        <li>I don't collect your phone number, email, location, or anything from your device. The site has no ads and no tracking.</li>
+      </ul>
+
+      <h2>Why I collect it</h2>
+      <p>Only to give you your gift. Your address is used for mailing your parcel and nothing else. Names and confirmations let me plan who to meet on each day.</p>
+
+      <h2>Who can see it</h2>
+      <p>Only me. Your answers go into a private Google Sheet in my account, which is stored by Google. I won't share your address with anyone except the courier or post service that delivers your parcel.</p>
+
+      <h2>How long I keep it</h2>
+      <p>I'll delete addresses once your parcel is sent, and by <span data-fill="deleteBy">the end of the delivery period</span> at the latest. I'll delete the rest of the sheet after the project is finished.</p>
+
+      <h2>The portfolio box</h2>
+      <p>I'm turning this project into a case study for my portfolio. The checkbox on each form is optional and starts unticked.</p>
+      <ul>
+        <li><strong>If you tick it:</strong> I may mention your first name and share your reaction or message to me (for example, a screenshot of what you wrote or a photo from the day) in my portfolio and on my social media.</li>
+        <li><strong>I will never show:</strong> your address, or anything you didn't agree to.</li>
+        <li><strong>If you don't tick it:</strong> you get your gift exactly the same, and you won't appear anywhere. My portfolio will use sample data in screenshots.</li>
+        <li><strong>If you change your mind:</strong> message me any time and I'll remove you.</li>
+      </ul>
+
+      <h2>Fixing or removing your answers</h2>
+      <p>Made a typo, or want your details removed? Contact me at <span data-fill="contact">my usual chat</span> and I'll sort it out.</p>
+
+      <p><a href="index.html">Back to your gift</a></p>
+    </article>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var S = window.SITE || {};
+      document.querySelectorAll("[data-fill]").forEach(function (el) {
+        var v = S[el.getAttribute("data-fill")];
+        if (v && v.indexOf("DD ") !== 0) el.textContent = v;
+      });
+    })();
+  </script>
+</body>
+</html>
