@@ -1,13 +1,34 @@
+/* ---------- Fonts ----------
+   JaimeBluesky has one weight only, so it's used for body text and
+   "emphasis" is done with a darker colour instead of bold.
+   Fredoka (Google Fonts, loaded in the HTML) is the bold/heading font. */
+@font-face {
+  font-family: "JaimeBluesky";
+  src: url("assets/JaimeBluesky-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg: #e9e5f5;
-  --ink: #231942;
-  --ink-soft: #55497a;
-  --paper: #fffdf8;
-  --gold: #f0b429;
-  --gold-deep: #c98f0a;
-  --line: #d9d3ec;
-  --error: #b3261e;
-  --radius: 18px;
+  /* Pastel palette picked from the plaid wallpaper */
+  --bg: #cfeaff;          /* sky blue (also fills the tag hole) */
+  --ink: #2b4a7a;         /* deep blue: main text + "bold" text */
+  --ink-soft: #5f7ba6;    /* softer blue: secondary text */
+  --paper: #fffdf7;       /* the gift tag */
+  --butter: #ffe08a;      /* pastel yellow: buttons, accents */
+  --butter-deep: #f2c14e;
+  --pink: #ffc4d8;        /* pastel pink: highlights */
+  --pink-deep: #f08fb0;
+  --sky: #e4f3ff;         /* light blue panels */
+  --line: #cfe3f7;
+  --error: #c0392b;
+  --radius: 22px;
+
+  --font-body: "JaimeBluesky", "Fredoka", system-ui, sans-serif;
+  --font-bold: "Fredoka", "JaimeBluesky", system-ui, sans-serif;
+
+  --tile: 460px;          /* wallpaper tile size: smaller number = smaller plaid */
 }
 
 * { box-sizing: border-box; }
@@ -17,19 +38,27 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image: url("assets/blueplaidwallpaper.jpg");
+  background-repeat: repeat;
+  background-size: var(--tile) auto;
   color: var(--ink);
-  font-family: "Figtree", system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-synthesis: none;   /* never fake a bold: keeps the custom font clean */
+  font-size: 19px;
+  line-height: 1.55;
 }
 
 .stage {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 72px 16px 32px;
+  padding: 80px max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 /* The gift tag: the one memorable thing */
@@ -38,9 +67,10 @@ body {
   width: 100%;
   max-width: 560px;
   background: var(--paper);
-  border-radius: 10px 10px var(--radius) var(--radius);
+  border: 3px solid var(--ink);
+  border-radius: 14px 14px var(--radius) var(--radius);
   padding: 64px 40px 40px;
-  box-shadow: 0 1px 0 var(--line), 0 18px 40px -18px rgba(35, 25, 66, .35);
+  box-shadow: 8px 8px 0 var(--pink), 0 20px 40px -20px rgba(43, 74, 122, .4);
   transform-origin: 50% 0;
   animation: swing 1.4s ease-out 1;
 }
@@ -49,11 +79,11 @@ body {
   content: "";
   position: absolute;
   left: 50%;
-  top: -72px;
-  width: 3px;
-  height: 90px;
-  background: var(--gold-deep);
-  transform: translateX(-50%) rotate(0deg);
+  top: -80px;
+  width: 4px;
+  height: 100px;
+  background: var(--pink-deep);
+  transform: translateX(-50%);
   border-radius: 2px;
 }
 
@@ -61,13 +91,13 @@ body {
   position: absolute;
   left: 50%;
   top: 18px;
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
   border-radius: 50%;
   background: var(--bg);
-  box-shadow: inset 0 2px 3px rgba(35, 25, 66, .25);
-  border: 3px solid var(--gold);
+  box-shadow: inset 0 2px 3px rgba(43, 74, 122, .25);
+  border: 3px solid var(--butter-deep);
 }
 
 @keyframes swing {
@@ -78,145 +108,231 @@ body {
   100% { transform: rotate(0); }
 }
 
+/* ---------- Type ---------- */
 h1, h2 {
-  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
-  font-weight: 700;
+  font-family: var(--font-bold);
+  font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin: 0 0 16px;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-h1 { font-size: clamp(2.3rem, 7vw, 3.1rem); }
-h2 { font-size: clamp(1.7rem, 5vw, 2.1rem); }
+h1 { font-size: clamp(2.2rem, 9vw, 3.1rem); }
+h2 { font-size: clamp(1.7rem, 6.5vw, 2.1rem); }
 
 p { margin: 0 0 14px; max-width: 46ch; }
 
+/* The custom font has no bold, so strong text gets a stronger colour
+   and a soft highlighter underline instead. */
+strong, b {
+  font-family: var(--font-bold);
+  font-weight: 500;
+  color: var(--ink);
+}
+p, li, span { color: inherit; }
+p, li { color: #3a5a8c; }   /* body copy slightly lighter than the "bold" ink */
+
 .kicker {
-  font-weight: 600;
-  color: var(--gold-deep);
+  font-family: var(--font-bold);
+  font-weight: 500;
+  color: var(--pink-deep);
   margin-bottom: 8px;
 }
 
 .fineprint {
-  font-size: .86rem;
+  font-size: .9rem;
   color: var(--ink-soft);
   margin-top: 22px;
 }
 
-.signoff { margin-top: 24px; font-weight: 500; }
+.signoff { margin-top: 24px; color: var(--ink); }
 
-a { color: var(--ink); text-underline-offset: 3px; }
-a:hover { color: var(--gold-deep); }
+a { color: var(--ink); text-decoration-color: var(--pink-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--pink-deep); }
 
-/* Views */
+/* ---------- Views ---------- */
 .view[hidden] { display: none; }
 .view { animation: fade .25s ease both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Buttons */
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-block;
+  min-height: 48px;
   margin-top: 10px;
-  padding: 14px 26px;
-  font: 600 1rem "Figtree", sans-serif;
+  padding: 12px 28px;
+  font-family: var(--font-bold);
+  font-weight: 600;
+  font-size: 1.05rem;
   color: var(--ink);
-  background: var(--gold);
-  border: 2px solid var(--ink);
+  background: var(--butter);
+  border: 3px solid var(--ink);
   border-radius: 999px;
   cursor: pointer;
   box-shadow: 0 4px 0 var(--ink);
-  transition: transform .08s ease, box-shadow .08s ease;
+  transition: transform .08s ease, box-shadow .08s ease, background .15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
+.btn:hover { background: #ffe9a8; transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .btn[disabled] { opacity: .6; cursor: wait; }
 
 .back {
   display: block;
-  margin-top: 22px;
-  padding: 4px 0;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 8px 0;
   background: none;
   border: 0;
-  font: 500 .95rem "Figtree", sans-serif;
+  font-family: var(--font-body);
+  font-size: 1rem;
   color: var(--ink-soft);
   text-decoration: underline;
+  text-decoration-color: var(--pink-deep);
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
-/* Category choices */
+/* ---------- Category choices ---------- */
 .choices { display: grid; gap: 12px; margin-top: 18px; }
 .choice {
   display: grid;
   gap: 2px;
+  min-height: 64px;
   text-align: left;
-  padding: 16px 18px;
-  font: 400 .95rem "Figtree", sans-serif;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 1rem;
   color: var(--ink-soft);
-  background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  background: var(--sky);
+  border: 3px solid var(--line);
+  border-radius: 16px;
   cursor: pointer;
-  transition: border-color .15s, transform .15s;
+  transition: border-color .15s, transform .15s, background .15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.choice strong { font-size: 1.05rem; color: var(--ink); font-weight: 600; }
-.choice:hover { border-color: var(--ink); transform: translateX(3px); }
+.choice strong { font-size: 1.08rem; color: var(--ink); }
+.choice:nth-child(1):hover, .choice:nth-child(1):focus-visible { background: #fff3c9; border-color: var(--butter-deep); }
+.choice:nth-child(2):hover, .choice:nth-child(2):focus-visible { background: #ffe3ee; border-color: var(--pink-deep); }
+.choice:nth-child(3):hover, .choice:nth-child(3):focus-visible { background: #d6ecff; border-color: var(--ink); }
+.choice:hover { transform: translateX(3px); }
 
-/* Forms */
+/* ---------- Forms ---------- */
 .form { display: grid; gap: 16px; margin-top: 18px; }
-.form label, .form legend { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
-.opt { font-weight: 400; color: var(--ink-soft); }
+.form label, .form legend {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-bold);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.opt { font-family: var(--font-body); font-weight: 400; color: var(--ink-soft); }
 
+/* Inputs use Fredoka so addresses stay easy to read. 16px+ stops iOS zooming in on focus. */
 input[type="text"], textarea {
   width: 100%;
+  min-height: 48px;
   padding: 12px 14px;
-  font: 400 1rem "Figtree", sans-serif;
+  font-family: var(--font-bold);
+  font-weight: 400;
+  font-size: 16px;
   color: var(--ink);
   background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  -webkit-appearance: none;
+  appearance: none;
 }
-input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--ink); }
+input[type="text"]::placeholder, textarea::placeholder { color: #9bb3d1; }
+input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--pink-deep); background: #fffafc; }
 input.invalid { border-color: var(--error); }
 
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
-.radio, .check { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; }
-.radio input, .check input { margin-top: 5px; accent-color: var(--ink); width: 18px; height: 18px; flex: none; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.radio, .check {
+  display: flex !important;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  font-size: 1rem !important;
+  color: #3a5a8c !important;
+}
+.radio input, .check input {
+  margin-top: 3px;
+  accent-color: var(--pink-deep);
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
 
 .consent-box {
   padding: 14px;
-  background: #f6f2ff;
-  border-radius: 10px;
-  font-size: .9rem;
+  background: var(--sky);
+  border: 2px dashed var(--pink-deep);
+  border-radius: 14px;
+  font-size: .95rem;
   line-height: 1.5;
 }
 
 .notice {
   padding: 12px 14px;
-  background: #fff7dc;
-  border-left: 4px solid var(--gold);
-  border-radius: 6px;
-  font-size: .92rem;
+  background: #fff4cf;
+  border-left: 5px solid var(--butter-deep);
+  border-radius: 8px;
+  font-size: .98rem;
 }
 
-.error { color: var(--error); font-weight: 600; margin: 0; }
+.error { color: var(--error); font-family: var(--font-bold); font-weight: 500; margin: 0; }
 
-:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 2px; }
+/* Headings are focused by script for screen readers; no visible box needed */
+h1:focus, h2:focus, h1:focus-visible, h2:focus-visible { outline: none; }
 
-.foot { margin-top: 28px; font-size: .88rem; }
-.foot a { color: var(--ink-soft); }
+.foot { margin-top: 28px; font-size: 1rem; }
+.foot a {
+  color: var(--ink);
+  background: rgba(255, 253, 247, .85);
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-block;
+}
 
-/* Privacy page */
+/* ---------- Privacy page ---------- */
 .doc { max-width: 640px; }
-.doc h2 { margin-top: 28px; font-size: 1.35rem; }
-.doc ul { padding-left: 20px; max-width: 52ch; }
+.doc h2 { margin-top: 28px; font-size: 1.4rem; }
+.doc ul { padding-left: 22px; max-width: 52ch; }
 .doc li { margin-bottom: 8px; }
 
-@media (max-width: 520px) {
-  .tag { padding: 60px 22px 30px; }
-  .row { grid-template-columns: 1fr; }
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  :root { --tile: 320px; }
+  body { font-size: 18px; }
+
+  .stage { padding-top: 64px; }
+
+  .tag {
+    padding: 58px 20px 28px;
+    border-width: 2px;
+    box-shadow: 5px 5px 0 var(--pink), 0 16px 30px -18px rgba(43, 74, 122, .4);
+  }
+  .tag::before { top: -66px; height: 84px; }
+
+  .row { grid-template-columns: 1fr; gap: 16px; }
+
+  /* Big full-width tap targets for thumbs */
+  .btn { display: block; width: 100%; }
+  .choice { padding: 14px 16px; }
+}
+
+@media (max-width: 360px) {
+  body { font-size: 17px; }
+  .tag { padding-left: 16px; padding-right: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
