@@ -15,5 +15,5 @@ window.SITE = {
   // Paste your Google Apps Script web app URL here (see README.md).
   // While this still says PASTE_URL_HERE the site runs in preview mode:
   // the form works, but nothing is saved to your Sheet.
-  scriptUrl: "https://jyee7190.github.io/bluesky-graduationgiftrsvp/"
+  scriptUrl: "https://script.google.com/macros/s/AKfycbzw-o9fSLvtuwawQlFS_zYEWV_XuGLW0bqM0CWCTBd0wBSs5J4Ahr8JgoSJTEzLuquT/exec"
 };
