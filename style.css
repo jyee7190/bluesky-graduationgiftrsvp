@@ -293,15 +293,23 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width:
 /* Headings are focused by script for screen readers; no visible box needed */
 h1:focus, h2:focus, h1:focus-visible, h2:focus-visible { outline: none; }
 
-.foot { margin-top: 28px; font-size: 1rem; }
-.foot a {
-  color: var(--ink);
-  background: rgba(255, 253, 247, .85);
-  padding: 8px 14px;
-  border-radius: 999px;
-  text-decoration: none;
-  display: inline-block;
+.foot {
+  margin-top: 28px;
+  width: 100%;
+  max-width: 560px;
+  padding: 18px 22px 16px;
+  text-align: center;
+  font-size: 1rem;
+  background: rgba(255, 253, 247, .92);
+  border-radius: 20px;
 }
+.foot a { display: inline-block; padding: 6px 4px; color: var(--ink); text-decoration-color: var(--pink-deep); }
+
+/* Logo is inlined so it can use the page's JaimeBluesky font */
+.logo { display: block; width: 120px; height: auto; margin: 0 auto 6px; }
+.logo-art, .logo-text { fill: #aad4f1; }
+.logo-text { font-family: var(--font-body); font-size: 20.41px; font-weight: 400; }
+.copyright { margin: 6px auto 0; max-width: none; font-size: .9rem; color: var(--ink-soft); }
 
 /* ---------- Privacy page ---------- */
 .doc { max-width: 640px; }
@@ -322,6 +330,7 @@ h1:focus, h2:focus, h1:focus-visible, h2:focus-visible { outline: none; }
     box-shadow: 5px 5px 0 var(--pink), 0 16px 30px -18px rgba(43, 74, 122, .4);
   }
   .tag::before { top: -66px; height: 84px; }
+  .logo { width: 104px; }
 
   .row { grid-template-columns: 1fr; gap: 16px; }
 
